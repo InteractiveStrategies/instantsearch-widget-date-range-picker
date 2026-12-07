@@ -110,16 +110,26 @@ export const dateRangePicker = (
 
         container.appendChild(root);
 
-        root.innerHTML = `
-          <div class="search-facet-date">
-            <label for="date1">From</label>
-            <duet-date-picker identifier="date1"></duet-date-picker>
-          </div>
-          <div class="search-facet-date">
-            <label for="date2">To</label>
-            <duet-date-picker identifier="date2"></duet-date-picker>
-          </div>
-        `;
+        const { idPrefix = 'date', labels } = widgetParams;
+
+        // Built as elements, not markup, so labels can't inject HTML.
+        [
+          [`${idPrefix}1`, labels?.from ?? 'From'],
+          [`${idPrefix}2`, labels?.to ?? 'To'],
+        ].forEach(([id, text]) => {
+          const field = document.createElement('div');
+          field.className = 'search-facet-date';
+
+          const label = document.createElement('label');
+          label.htmlFor = id;
+          label.textContent = text;
+
+          const picker = document.createElement('duet-date-picker');
+          picker.setAttribute('identifier', id);
+
+          field.append(label, picker);
+          root.appendChild(field);
+        });
 
         const pickers = root.querySelectorAll('duet-date-picker');
         beginPicker = pickers[0] as PickerElement;
