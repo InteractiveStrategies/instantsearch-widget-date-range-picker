@@ -82,7 +82,8 @@ search.start();
 | Option | Type | Required | Default | Description |
 | :-- | :-- | :-- | :-- | --- |
 | [`container`](#container) | `string` or `HTMLElement` | true | - | The element to insert the widget into. |
-| [`option1`](#option1) | `...` | true | - | REPLACE WITH THE DESCRIPTION FOR THIS OPTION |
+| [`idPrefix`](#idprefix) | `string` | false | `date` | Prefix of the pickers' ids (`<prefix>1`, `<prefix>2`). |
+| [`labels`](#labels) | `{ from?: string, to?: string }` | false | `{ from: 'From', to: 'To' }` | The pickers' labels. |
 
 #### container
 
@@ -108,15 +109,29 @@ dateRangePicker({
 });
 ```
 
-#### option1
+#### idPrefix
 
-> `...` | **required**
+> `string` | defaults to `date`
 
-REPLACE WITH THE DESCRIPTION FOR THIS OPTION
+Prefix of the pickers' ids (`date1` / `date2` by default). Set a different one for each widget when
+more than one is on a page, so the ids (and the label `for`s) stay unique.
 
 ```js
 dateRangePicker({
-  option1: 'value',
+  idPrefix: 'search-1-date',
+  // ...
+});
+```
+
+#### labels
+
+> `{ from?: string, to?: string }` | defaults to `{ from: 'From', to: 'To' }`
+
+The pickers' labels, for translating them.
+
+```js
+dateRangePicker({
+  labels: { from: 'Desde', to: 'Hasta' },
   // ...
 });
 ```

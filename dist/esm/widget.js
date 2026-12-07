@@ -89,6 +89,7 @@ export var dateRangePicker = function dateRangePicker(widgetParams) {
       };
       return {
         render: function render(renderOptions, isFirstRender) {
+          var _labels$from, _labels$to;
           var refine = renderOptions.refine,
             start = renderOptions.start;
           if (!isFirstRender) {
@@ -96,7 +97,25 @@ export var dateRangePicker = function dateRangePicker(widgetParams) {
             return;
           }
           container.appendChild(root);
-          root.innerHTML = "\n          <div class=\"search-facet-date\">\n            <label for=\"date1\">From</label>\n            <duet-date-picker identifier=\"date1\"></duet-date-picker>\n          </div>\n          <div class=\"search-facet-date\">\n            <label for=\"date2\">To</label>\n            <duet-date-picker identifier=\"date2\"></duet-date-picker>\n          </div>\n        ";
+          var _widgetParams$idPrefi = widgetParams.idPrefix,
+            idPrefix = _widgetParams$idPrefi === void 0 ? 'date' : _widgetParams$idPrefi,
+            labels = widgetParams.labels;
+
+          // Built as elements, not markup, so labels can't inject HTML.
+          [["".concat(idPrefix, "1"), (_labels$from = labels === null || labels === void 0 ? void 0 : labels.from) !== null && _labels$from !== void 0 ? _labels$from : 'From'], ["".concat(idPrefix, "2"), (_labels$to = labels === null || labels === void 0 ? void 0 : labels.to) !== null && _labels$to !== void 0 ? _labels$to : 'To']].forEach(function (_ref4) {
+            var _ref5 = _slicedToArray(_ref4, 2),
+              id = _ref5[0],
+              text = _ref5[1];
+            var field = document.createElement('div');
+            field.className = 'search-facet-date';
+            var label = document.createElement('label');
+            label.htmlFor = id;
+            label.textContent = text;
+            var picker = document.createElement('duet-date-picker');
+            picker.setAttribute('identifier', id);
+            field.append(label, picker);
+            root.appendChild(field);
+          });
           var pickers = root.querySelectorAll('duet-date-picker');
           beginPicker = pickers[0];
           endPicker = pickers[1];

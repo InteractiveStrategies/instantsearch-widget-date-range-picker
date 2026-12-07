@@ -45,6 +45,30 @@ describe('dateRangePicker', () => {
     document.body.removeChild(container);
   });
 
+  it('keeps the date1 / date2 ids and From / To labels by default', () => {
+    const widget = createWidget(container);
+
+    widget.init({ helper: createHelper(), results: undefined, instantSearchInstance: {} });
+
+    expect(Array.from(container.querySelectorAll('duet-date-picker')).map((el) => el.getAttribute('identifier'))).toEqual(['date1', 'date2']);
+    expect(Array.from(container.querySelectorAll('label')).map((el) => [el.htmlFor, el.textContent])).toEqual([['date1', 'From'], ['date2', 'To']]);
+  });
+
+  it('prefixes the ids and sets the labels from the params', () => {
+    const widget = dateRangePicker({
+      container,
+      attribute: ATTRIBUTE,
+      idPrefix: 'search-1-date',
+      labels: { from: 'Desde', to: '<b>Hasta</b>' },
+    }) as any;
+
+    widget.init({ helper: createHelper(), results: undefined, instantSearchInstance: {} });
+
+    expect(Array.from(container.querySelectorAll('duet-date-picker')).map((el) => el.getAttribute('identifier'))).toEqual(['search-1-date1', 'search-1-date2']);
+    expect(Array.from(container.querySelectorAll('label')).map((el) => [el.htmlFor, el.textContent])).toEqual([['search-1-date1', 'Desde'], ['search-1-date2', '<b>Hasta</b>']]);
+    expect(container.querySelector('label b')).toBeNull();
+  });
+
   it('combines a begin and end date selection into a single [min, max] range refinement', () => {
     const helper = createHelper();
     const widget = createWidget(container);

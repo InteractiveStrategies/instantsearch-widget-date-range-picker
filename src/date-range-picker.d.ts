@@ -19,6 +19,18 @@ export type DateRangePickerWidgetParams = {
    * Maximal slider value, defaults to automatically computed from the result set.
    */
   max?: number;
+  /**
+   * Prefix of the pickers' ids (`<prefix>1`, `<prefix>2`), defaults to `date`. Set it per
+   * widget instance when more than one is on a page, so the ids stay unique.
+   */
+  idPrefix?: string;
+  /**
+   * The pickers' labels, default to "From" and "To".
+   */
+  labels?: {
+    from?: string;
+    to?: string;
+  };
 };
 
 export type DateRangePickerWidgetDescription = {
